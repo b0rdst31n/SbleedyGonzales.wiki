@@ -1,13 +1,13 @@
 Welcome to the SbleedyGonzales wiki!
 
-[[CLI-Usage]] #To be added
+[[How to use the CLI tool | CLI-Usage]] #To be added
 
-[[Add-a-new-exploit]]
+[[How to add a new exploit | Add-a-new-exploit]]
 
-[[Exploit-YAML]]
+[[How the exploit YAML is built | Exploit-YAML]]
 
-[[Add-a-hardware-profile]] #To be added
+[[How to add a new hardware | Add-a-hardware-profile]] #To be added
 
-[[Hardware-YAML]] #To be added
+[[How the hardware YAML is built | Hardware-YAML]] #To be added
 
-[[Included-Exploits]] #To be added
+[[How the included exploits work | Included-Exploits]] #To be added
