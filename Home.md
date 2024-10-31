@@ -6,8 +6,8 @@ Welcome to the SbleedyGonzales wiki!
 
 [[How the exploit YAML is built | Exploit-YAML]]
 
-[[How to add a new hardware | Add-a-hardware-profile]] #To be added
+[[How to add a new hardware | Add-a-hardware-profile]] 
 
-[[How the hardware YAML is built | Hardware-YAML]] #To be added
+[[How the hardware YAML is built | Hardware-YAML]]
 
 [[How the included exploits work | Included-Exploits]]
