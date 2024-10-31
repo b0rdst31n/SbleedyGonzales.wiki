@@ -24,7 +24,7 @@ options:
   -v, --verbose         Verbosity on/off (additional output during exploit execution in terminal), Regardless of this flag the output is always saved in results/{target}/exploit_output.log
 ```
 
-Available parameters:
+## Available parameters:
 ### Not related to target
 - **-h, --help**: show the possible usage options
 - **-l, --listexploits**: show a list of all exploits with basic information and if they're available (depends on the hardware) and automated
