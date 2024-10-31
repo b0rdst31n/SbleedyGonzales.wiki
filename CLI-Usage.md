@@ -24,13 +24,13 @@ options:
   -v, --verbose         Verbosity on/off (additional output during exploit execution in terminal), Regardless of this flag the output is always saved in results/{target}/exploit_output.log
 ```
 
-## Available parameters:
-### Not related to target
+## Available parameters
+### Not related to target:
 - **-h, --help**: show the possible usage options
 - **-l, --listexploits**: show a list of all exploits with basic information and if they're available (depends on the hardware) and automated
 - **-chw, --checkhardware**: check if the connected hardware is recognized by the framework
 - **-fhw, --flashhardware HW_NAME**: flash firmware onto connected hardware, e.g. -fhw nRF52840 (get available hardware names with -chw). If the hardware is connected, you will get a list of available firmware to select from
-### Related to target
+### Related to target:
 - **-t, --target**: set the bluetooth mac address of the target device, e.g. -t AB:CD:EF:GH:IJ:KL
 - **-ct, --checktarget**: checks if the given target is available by running Bleak and L2Ping (for LE and BR/EDR devices)
 - **-r, --recon**: run a recon script on the given target to get information about the device like the bluetooth manufacturer, the BT version or the features of the device. The results are saved in results/{target}/recon. As the selection of exploits depends on the information gathered by the recon script, the execution of exploits will be faster when you run the recon script once.
