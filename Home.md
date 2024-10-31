@@ -10,4 +10,4 @@ Welcome to the SbleedyGonzales wiki!
 
 [[How the hardware YAML is built | Hardware-YAML]] #To be added
 
-[[How the included exploits work | Included-Exploits]] #To be added
+[[How the included exploits work | Included-Exploits]]
