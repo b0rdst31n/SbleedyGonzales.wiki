@@ -1,11 +1,12 @@
 ```console
-usage: sbleedy [-h] [-l] [-chw] [-t TARGET] [-ct] [-ex EXCLUDEEXPLOITS [EXCLUDEEXPLOITS ...]] [-in EXPLOITS [EXPLOITS ...]] [-wi] [-r] [-re] [-rej] [-hw HARDWARE [HARDWARE ...]] [-fh HARDWARE] [-v] ...
+usage: sbleedy [-h] [-l] [-chw] [-fhw HARDWARE] [-i EXPLOITS] [-t TARGET] [-ct] [-ex EXCLUDEEXPLOITS [EXCLUDEEXPLOITS ...]] [-in EXPLOITS [EXPLOITS ...]] [-wi] [-r] [-re] [-rej] [-hw HARDWARE [HARDWARE ...]] [-v] ...
 
 options:
   -h, --help            show this help message and exit
   -t TARGET, --target TARGET
                         target MAC address
   -l, --listexploits    List exploits or not
+  -i, --info EXPLOITS   Prints information about the given exploit-indexes, e.g. --info 12-15,20
   -ct, --checktarget    Check connectivity and availability of the target
   -ch, --checkpoint     Start from a checkpoint (if one exists for the given target)
   -ex EXPLOITS [EXPLOITS ...], --exclude EXPLOITS [EXPLOITS ...]
@@ -20,7 +21,7 @@ options:
                         Scan only for provided exploits based on hardware --hardware hardware1 hardware2; --exclude and --exploit are not taken into account
   -chw, --checkhardware Check for connected hardware
   -fhw, --flashhardware HARDWARE
-                        Flash firmware onto connected hardware (e.g. -fh nRF52840), get hardware names with -chw
+                        Flash firmware onto connected hardware (e.g. -fhw nRF52840), get hardware names with -chw
   -v, --verbose         Verbosity on/off (additional output during exploit execution in terminal), Regardless of this flag the output is always saved in results/{target}/exploit_output.log
 ```
 
