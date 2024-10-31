@@ -1,6 +1,6 @@
 Welcome to the SbleedyGonzales wiki!
 
-[[How to use the CLI tool | CLI-Usage]] #To be added
+[[How to use the CLI tool | CLI-Usage]]
 
 [[How to add a new exploit | Add-a-new-exploit]]
 
