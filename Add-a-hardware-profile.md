@@ -9,6 +9,6 @@ firmware:
   - "Sweyntooth": "sweyntooth_nRF52840_firmware.zip"
   - "Sniffer": "sniffer_nRF52840_4.1.1.zip"
 ```
-All parameters and their available options are explained on the wiki page “Hardware YAML”.
+All parameters and their available options are explained on the wiki page [[Hardware-YAML]].
 
 2. Verify that the yaml file can be read correctly by executing "sbleedy -chw”. The newly added hardware should now be listed.
