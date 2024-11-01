@@ -36,3 +36,11 @@ options:
 - **-ct, --checktarget**: checks if the given target is available by running Bleak and L2Ping (for LE and BR/EDR devices)
 - **-r, --recon**: run a recon script on the given target to get information about the device like the bluetooth manufacturer, the BT version or the features of the device. The results are saved in results/{target}/recon. As the selection of exploits depends on the information gathered by the recon script, the execution of exploits will be faster when you run the recon script once.
 - **-ch, --checkpoint**: Start from a checkpoint
+
+## Workflow
+
+A typical workflow would be:
+- Get the mac address of your target device, e.g. AA:BB:CC:DD:EE:FF
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF -ct` to check if the target is available
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF -r` to run te recon script on the target (to get the bluetooth version, profile and manufacturer)
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF [-in, -ex, -hw]` to run all or selected exploits on the target
