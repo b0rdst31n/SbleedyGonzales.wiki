@@ -42,5 +42,8 @@ options:
 A typical workflow would be:
 - Get the mac address of your target device, e.g. AA:BB:CC:DD:EE:FF
 - Run `sbleedy -t AA:BB:CC:DD:EE:FF -ct` to check if the target is available
-- Run `sbleedy -t AA:BB:CC:DD:EE:FF -r` to run te recon script on the target (to get the bluetooth version, profile and manufacturer)
-- Run `sbleedy -t AA:BB:CC:DD:EE:FF [-in, -ex, -hw]` to run all or selected exploits on the target
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF -r` to execute the recon script on the target (to get the bluetooth version, profile and manufacturer)
+- Run `sbleedy -l` to show a list of all available exploits
+- Optional: run `sbleedy -fhw [hw_name]` to flash the hardware with the required firmware
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF [-in, -ex, -hw -wi]` to run all or selected exploits on the target (include or exclude specific exploits, run only the exploits that require a specific hardware or run all exploits, run just the automated ones)
+- Run `sbleedy -t AA:BB:CC:DD:EE:FF -re` to get a report of the executed exploits and their findings
