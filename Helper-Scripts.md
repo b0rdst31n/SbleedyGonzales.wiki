@@ -1,3 +1,12 @@
+## Sbleedy Installer
+
+With `helpers/sbleedy_installer.sh` there is a shell script being provided to install everything needed to run the framework.
+That includes the installation of Python2.7 and Python3.10 and the pip and virtualenv packages from both versions.
+Then the git submodules and the dependencies for sbleedy are being installed in venv3 and the dependencies for the Sweyntooth exploits are being installed in venv2.
+If everything worked, the script should end with this output:
+
+![image](https://github.com/user-attachments/assets/c62346aa-99ec-4ae5-95e5-bdb3ea38f70b)
+
 ## Gatt Scanner & Enumerator
 
 From the SbleedyGonzales main directory run `cd helpers/gatt` to switch to the gatt folder.
