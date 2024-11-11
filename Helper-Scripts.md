@@ -37,6 +37,9 @@ After the exe (ice9-bluetooth) is being compiled, copy it to helpers/blueshark.
 
 ### Usage
 
+First move into the blueshark folder: `cd helpers/blueshark`
+Then you can use blueshark by running: `python blueshark.py [arguments]`
+
 #### General Options
 
 **-hw [hardware]**
