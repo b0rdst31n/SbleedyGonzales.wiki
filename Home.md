@@ -1,5 +1,7 @@
 Welcome to the SbleedyGonzales wiki!
 
+[[How to install SbleedyGonzales | Installation]]
+
 [[How to use the CLI tool | CLI-Usage]]
 
 [[How to add a new exploit | Add-a-new-exploit]]
