@@ -11,7 +11,7 @@ There is also a container image being provided, which you can run with tools lik
   - ⚠️ **When behind a Proxy**: You may have to add the certificate to the container machine. Please refer to the documentation of the tool you chose (e.g., [this](https://podman-desktop.io/docs/podman/adding-certificates-to-a-podman-machine) for Podman).
   - Get the container image from the GitHub registry [WILL BE PROVIDED].
   - ⚠️ **When using Windows**: Follow [these instructions](https://learn.microsoft.com/en-us/windows/wsl/connect-usb#attach-a-usb-device) to attach the connected USB devices to the container using `usbipd` and WSL.
-  - Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run --device /dev/ttyACM0 <image>`).
+  - Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run --device /dev/ttyACM0 <image>`). When behind a proxy, you also have to add the proxy settings like this: `podman run -e http_proxy=http://whatever.net:0000 -e https_proxy=http://whatever.net:0000 -e no_proxy=localhost,etc.int your-image-name`
   - Activate the `venv3` (`source venv3/bin/activate`).
   - Test the installation of the CLI tool by running `sbleedy -h #should print usage info`.
   - Test the connected hardware by running `hciconfig` and `lsusb` and confirm that your connected devices are found.
