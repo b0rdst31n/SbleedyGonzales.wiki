@@ -1,6 +1,6 @@
 There is a shell script provided that installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool. This script depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian > 12).
 
-There is also a container image being provided, which you can run with tools like Podman or Docker. Please note that the `sbleedy` CLI tool relies on connected USB hardware, so you should be able to pass the devices through (e.g., with `podman run --device /dev/ttyACM0 <image>`). Please refer to the section "Windows: using a container" for more instructions.
+There is also a container image being provided, which you can run with tools like Podman or Docker. Please note that the `sbleedy` CLI tool relies on connected USB hardware, so you should be able to pass the devices through (e.g., with `podman run -it --device /dev/ttyACM0 <image>`). Please refer to the section "Windows: using a container" for more instructions.
 
 > ⚠️ **Attention**: When using Windows and your PC is routing all traffic through a Proxy/Firewall, trying to pass the USB devices to a container can be challenging (due to reasons like blocked TCP connections). In this case, it may be easier to use a VM and either run the container in there or run the install script in the VM. Whether on Linux or Windows, if your proxy requires a certificate, some additional work will be necessary.
 
@@ -11,7 +11,7 @@ There is also a container image being provided, which you can run with tools lik
   - ⚠️ **When behind a Proxy**: You may have to add the certificate to the container machine. Please refer to the documentation of the tool you chose (e.g., [this](https://podman-desktop.io/docs/podman/adding-certificates-to-a-podman-machine) for Podman).
   - Get the container image from the GitHub registry [WILL BE PROVIDED].
   - ⚠️ **When using Windows**: Follow [these instructions](https://learn.microsoft.com/en-us/windows/wsl/connect-usb#attach-a-usb-device) to attach the connected USB devices to the container using `usbipd` and WSL.
-  - Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run --device /dev/ttyACM0 <image>`). When behind a proxy, you also have to add the proxy settings like this: `podman run -e http_proxy=http://whatever.net:0000 -e https_proxy=http://whatever.net:0000 -e no_proxy=localhost,etc.int your-image-name`
+  - Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run -it --device /dev/ttyACM0 <image>`). When behind a proxy, you also have to add the proxy settings like this: `podman run -it -e http_proxy=http://whatever.net:0000 -e https_proxy=http://whatever.net:0000 -e no_proxy=localhost,etc.int your-image-name`
   - Activate the `venv3` (`source venv3/bin/activate`).
   - Test the installation of the CLI tool by running `sbleedy -h #should print usage info`.
   - Test the connected hardware by running `hciconfig` and `lsusb` and confirm that your connected devices are found.
@@ -33,7 +33,7 @@ There is also a container image being provided, which you can run with tools lik
 |------------------------------------------------------------|-------------------------------------------------------------------|
 | Install a container tool of your choice (Docker, Podman).| Clone the repository: `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse-submodules`. |
 | Get the container image from the GitHub registry [WILL BE PROVIDED].| Run the shell script to get both Python versions and their corresponding virtualenvs, create `venv3` and `venv2`, and install the necessary dependencies and submodules: `cd SbleedyGonzales && helpers/sbleedy_installer.sh`. When behind a Proxy, pass arguments to the script like this `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"` |
-| Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run --device /dev/ttyACM0 <image>`). | ⚠️ If using a Linux distribution that doesn't use `apt` (non-Debian systems) or lacks an available Python2.7 package, you will need to edit the script accordingly. Please avoid changing the name of `venv2`, or you'll have to adapt the variable `VENV2_PATH` in `sbleedyCLI/constants.py`. |
+| Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run -it --device /dev/ttyACM0 <image>`). | ⚠️ If using a Linux distribution that doesn't use `apt` (non-Debian systems) or lacks an available Python2.7 package, you will need to edit the script accordingly. Please avoid changing the name of `venv2`, or you'll have to adapt the variable `VENV2_PATH` in `sbleedyCLI/constants.py`. |
 
 2. **Test the installation**:
    - Activate the `venv3` (`source venv3/bin/activate`).
