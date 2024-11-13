@@ -5,7 +5,9 @@ That includes the installation of Python2.7 and Python3.10 and the pip and virtu
 Then the git submodules and the dependencies for sbleedy are being installed in venv3 and the dependencies for the Sweyntooth exploits are being installed in venv2.
 If everything worked, the script should end with this output:
 
-![image](https://github.com/user-attachments/assets/c62346aa-99ec-4ae5-95e5-bdb3ea38f70b)
+```bash
+Setup complete. You can now use the environments as needed.
+```
 
 ## Gatt Scanner & Enumerator
 
