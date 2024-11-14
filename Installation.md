@@ -1,14 +1,15 @@
-There is a shell script provided that installs all dependencies, but it depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux (sub-)system and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided container image.
+There is a shell script provided that installs all dependencies, but it depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux System and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided container image.
 
 The container image can be run with tools like Podman or Docker. Please note that the `sbleedy` CLI tool relies on connected USB hardware, so you should be able to pass the devices through (e.g., with `podman run -it --device /dev/ttyACM0 <image>`), which requires some extra work when using Windows. Please refer to the section "Using the container image (without a VM)" for more instructions.
 
 > ⚠️ **Attention**: When using Windows and your PC is routing all traffic through a Proxy/Firewall, trying to pass the USB devices to wsl (when running the tool directly or in a container in a Linux subsystem) can be an uphill battle, due to reasons like blocked TCP connections. In this case, it may be easier to use a VM and either run the container in there or run the install script in the VM. Whether on Linux or Windows, if your proxy requires a certificate, some additional work will be necessary.
 
 <details>
-  <summary>Using the shell script in a (appropriate) Linux (sub-)system</summary>
+  <summary>Using the shell script in a (appropriate) Linux System</summary>
   The shell script installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip 
-  packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool. When Windows is your main system, you 
-  can install a Linux subsystem pretty easily using wsl, but please note that for the wsl being able to access the connected USB hardware, you have to share devices with [usbipd-win](https://github.com/dorssel/usbipd-win).
+  packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool.
+
+> ⚠️ **Attention (again)**: You may think "My main system is Windows, but I can install a Linux subsystem pretty easily with wsl". Ha! Sadly it's not that easy. The sbleedy CLI tool relies on connected USB hardware, and although it's possible to share devices with [usbipd-win](https://github.com/dorssel/usbipd-win), Bluetooth support is missing in the default WSL kernel. So if you don't want to mess around with recompiling it with some additional drivers, I recommend using a VM.
 
   - `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse submodules`
   - `cd SbleedyGonzales`
