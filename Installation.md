@@ -1,11 +1,25 @@
-There is a shell script provided that installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool. This script depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux (sub-)system and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided container image.
+There is a shell script provided that installs all dependencies, but it depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux (sub-)system and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided container image.
 
 The container image can be run with tools like Podman or Docker. Please note that the `sbleedy` CLI tool relies on connected USB hardware, so you should be able to pass the devices through (e.g., with `podman run -it --device /dev/ttyACM0 <image>`), which requires some extra work when using Windows. Please refer to the section "Using the container image (without a VM)" for more instructions.
 
-> ⚠️ **Attention**: When using Windows and your PC is routing all traffic through a Proxy/Firewall, trying to pass the USB devices to a container can be an uphill battle (due to reasons like blocked TCP connections). In this case, it may be easier to use a VM and either run the container in there or run the install script in the VM. Whether on Linux or Windows, if your proxy requires a certificate, some additional work will be necessary.
+<details>
+  <summary>Using the shell script in a (appropriate) Linux (sub-)system</summary>
+  The shell script installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip 
+  packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool. When Windows is your main system, you 
+  can install a Linux subsystem pretty easily using wsl.
+
+  - `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse submodules`
+  - `cd SbleedyGonzales`
+  - `helpers/sbleedy_installer.sh`
+  - Have some patience
+  - If everything got installed correctly, there should now be a venv2 and venv3 folder in Sbleedy Gonzales. Then you can activate the venv3, where the sbleedy CLI tool is installed in with `source venv3/bin/activate`
+  - Test the installation with `sbleedy -h #should print usage info`
+</details>
 
 <details>
   <summary>Using the container image (without a VM)</summary>
+
+> ⚠️ **Attention**: When using Windows and your PC is routing all traffic through a Proxy/Firewall, trying to pass the USB devices to a container can be an uphill battle (due to reasons like blocked TCP connections). In this case, it may be easier to use a VM and either run the container in there or run the install script in the VM. Whether on Linux or Windows, if your proxy requires a certificate, some additional work will be necessary.
 
   - Install a container tool of your choice (Docker, Podman, etc.)
   - ⚠️ **When behind a Proxy**: You may have to add the certificate to the container machine. Please refer to the documentation of the tool you chose (e.g., [this](https://podman-desktop.io/docs/podman/adding-certificates-to-a-podman-machine) for Podman).
