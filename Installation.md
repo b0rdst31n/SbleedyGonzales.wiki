@@ -8,7 +8,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
   <summary>Using the shell script in a (appropriate) Linux (sub-)system</summary>
   The shell script installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip 
   packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool. When Windows is your main system, you 
-  can install a Linux subsystem pretty easily using wsl, but please note that you have to share USB devices with a tool like [usbipd-win](https://github.com/dorssel/usbipd-win) to be able to use them in wsl.
+  can install a Linux subsystem pretty easily using wsl, but please note that for the wsl being able to access the connected USB hardware, you have to share devices with [usbipd-win](https://github.com/dorssel/usbipd-win).
 
   - `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse submodules`
   - `cd SbleedyGonzales`
