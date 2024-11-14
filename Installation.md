@@ -12,7 +12,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
 
   - `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse submodules`
   - `cd SbleedyGonzales`
-  - `helpers/sbleedy_installer.sh`
+  - `helpers/sbleedy_installer.sh` or when behind a Proxy: `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"`
   - Have some patience
   - If everything got installed correctly, there should now be a venv2 and venv3 folder in Sbleedy Gonzales. Then you can activate the venv3, where the sbleedy CLI tool is installed in with `source venv3/bin/activate`
   - Test the installation with `sbleedy -h #should print usage info`
@@ -46,7 +46,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
 | Option 1: Run the Container                                | Option 2: Run the Shell Script                                    |
 |------------------------------------------------------------|-------------------------------------------------------------------|
 | Install a container tool of your choice (Docker, Podman).| Clone the repository: `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse-submodules`. |
-| Get the container image from the GitHub registry [WILL BE PROVIDED].| Run the shell script to get both Python versions and their corresponding virtualenvs, create `venv3` and `venv2`, and install the necessary dependencies and submodules: `cd SbleedyGonzales && helpers/sbleedy_installer.sh`. When behind a Proxy, pass arguments to the script like this `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"` |
+| Get the container image from the GitHub registry [WILL BE PROVIDED].| Run the shell script: `cd SbleedyGonzales && helpers/sbleedy_installer.sh`. When behind a Proxy, pass arguments to the script like this `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"` |
 | Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run -it --device /dev/ttyACM0 <image>`). | ⚠️ If using a Linux distribution that doesn't use `apt` (non-Debian systems) or lacks an available Python2.7 package, you will need to edit the script accordingly. Please avoid changing the name of `venv2`, or you'll have to adapt the variable `VENV2_PATH` in `sbleedyCLI/constants.py`. |
 
 2. **Test the installation**:
