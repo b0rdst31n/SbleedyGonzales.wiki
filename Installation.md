@@ -19,6 +19,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
   - Have some patience
   - If everything got installed correctly, there should now be a venv2 and venv3 folder in Sbleedy Gonzales. Then you can activate the venv3, where the sbleedy CLI tool is installed in with `source venv3/bin/activate`
   - Test the installation with `sbleedy -h #should print usage info`
+  - Test the connected hardware by running `sleedy -chw` confirm that your connected devices are found.
 </details>
 
 <details>
@@ -30,7 +31,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
   - Run the container and pass the connected hardware (e.g., `podman run -it --device /dev/ttyACM0 <image>`). When behind a proxy, you may also have to add the proxy settings like this: `podman run -it -e http_proxy=http://whatever.net:0000 -e https_proxy=http://whatever.net:0000 -e no_proxy=localhost,etc.int your-image-name`
   - Activate the `venv3` (`source venv3/bin/activate`).
   - Test the installation of the CLI tool by running `sbleedy -h #should print usage info`.
-  - Test the connected hardware by running `hciconfig` and `lsusb` and confirm that your connected devices are found.
+  - Test the connected hardware by running `sleedy -chw` confirm that your connected devices are found.
 
 </details>
 
@@ -52,6 +53,6 @@ The container image can be run with tools like Podman or Docker. Please note tha
 2. **Test the installation**:
    - Activate the `venv3` (`source venv3/bin/activate`).
    - Test the installation of the CLI tool by running `sbleedy -h #should print usage info`. You may need to run `pip install .` again after activating the `venv3`.
-   - Test the connected hardware by running `hciconfig` and `lsusb` and confirm that your connected devices are found.
+     - Test the connected hardware by running `sleedy -chw` confirm that your connected devices are found.
 
 </details>
