@@ -11,6 +11,8 @@ The container image can be run with tools like Podman or Docker. Please note tha
   The shell script installs Python3.10 and Python2.7, creates virtual environments for both versions, and installs the required submodules and pip 
   packages. After the installation, you should be able to activate the venv for Python3.10 and run the CLI tool.
 
+> ⚠️ If using a Linux distribution that doesn't use `apt` (non-Debian systems) or lacks an available Python2.7 package, you will need to edit the script accordingly. Please avoid changing the name of `venv2`, or you'll have to adapt the variable `VENV2_PATH` in `sbleedyCLI/constants.py`.
+
   - `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse submodules`
   - `cd SbleedyGonzales`
   - `helpers/sbleedy_installer.sh` or when behind a Proxy: `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"`
@@ -45,9 +47,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
 
 | Option 1: Run the Container                                | Option 2: Run the Shell Script                                    |
 |------------------------------------------------------------|-------------------------------------------------------------------|
-| Install a container tool of your choice (Docker, Podman).| Clone the repository: `git clone https://github.com/b0rdst31n/SbleedyGonzales.git --recurse-submodules`. |
-| Get the container image from the GitHub registry [WILL BE PROVIDED].| Run the shell script: `cd SbleedyGonzales && helpers/sbleedy_installer.sh`. When behind a Proxy, pass arguments to the script like this `helpers/sbleedy_installer.sh --http_proxy "http://whatever.net:0000/" --https_proxy "http://whatever.net:0000/" --no_proxy "localhost,etc.int" --pip_proxy "http://whatever.net:0000/" --pip_cert "$HOME/Desktop/my_cert.crt"` |
-| Run the container with a bash as entrypoint and pass the connected hardware (e.g., `podman run -it --device /dev/ttyACM0 <image>`). | ⚠️ If using a Linux distribution that doesn't use `apt` (non-Debian systems) or lacks an available Python2.7 package, you will need to edit the script accordingly. Please avoid changing the name of `venv2`, or you'll have to adapt the variable `VENV2_PATH` in `sbleedyCLI/constants.py`. |
+| See "Using the container image" for build and run instructions | See "Using the shell script" for install instructions |
 
 2. **Test the installation**:
    - Activate the `venv3` (`source venv3/bin/activate`).
