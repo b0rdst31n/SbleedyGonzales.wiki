@@ -1,6 +1,4 @@
-There is a shell script provided that installs all dependencies, but it depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux System and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided container image.
-
-The container image can be run with tools like Podman or Docker. Please note that the `sbleedy` CLI tool relies on connected USB hardware, so you should be able to pass the devices through (e.g., with `podman run -it --device /dev/ttyACM0 <image>`). Please refer to the section "Using the container image (without a VM)" for more instructions.
+There is a shell script provided that installs all dependencies, but it depends on `apt` (used by Debian-based Linux operating systems) and an available Python2.7 distribution (which isn't supported in Debian >= 12). So if you have a running Linux System and it is Debian-based and < Debian 12, you can use the script without further installations. Otherwise you have to install another Linux distribution (e.g. kali-linux), get a VM or use the provided Dockerfile.
 
 > ⚠️ **Attention**: When using Windows and your PC is routing all traffic through a Proxy/Firewall, trying to pass the USB devices to wsl (when running the tool directly or in a container in a Linux subsystem) can be an uphill battle, due to reasons like blocked TCP connections. In this case, it may be easier to use a VM and either run the container in there or run the install script in the VM. Whether on Linux or Windows, if your proxy requires a certificate, some additional work will be necessary.
 
@@ -21,7 +19,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
 </details>
 
 <details>
-  <summary>Using the container image (without a VM)</summary>
+  <summary>Using a container (without a VM)</summary>
 
 > ❓**Note**: When running a tool inside a container that relies on hardware you have to be able to share the hardware with the container, including all services. That seems to be an especially fun challenge with a USB Bluetooth Dongle. When starting dbus and bluetooth (`service dbus start` and `service bluetooth start`) on your host and passing all rights to the container (e.g. with `podman run -it —privileged —net=host sbleedy_new`), the connected dongle can be found with `hciconfig`, but commands like `hciconfig hci0 up` throw an "Operation not permitted"-Error. So a Dockerfile will be provided, but if you are a container newbie, you may want to use the VM.
 
@@ -49,7 +47,7 @@ The container image can be run with tools like Podman or Docker. Please note tha
 
 | Option 1: Run the Container                                | Option 2: Run the Shell Script                                    |
 |------------------------------------------------------------|-------------------------------------------------------------------|
-| See "Using the container image" for build and run instructions | See "Using the shell script" for install instructions |
+| See "Using a container" for build and run instructions | See "Using the shell script" for install instructions |
 
 2. **Test the installation**:
    - Activate the `venv3` (`source venv3/bin/activate`).
