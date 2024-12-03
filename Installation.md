@@ -55,3 +55,16 @@ There is a shell script provided that installs all dependencies, but it depends 
      - Test the connected hardware by running `sleedy -chw` confirm that your connected devices are found.
 
 </details>
+
+<details>
+  <summary>Manual Installation</summary>
+
+  - Install these packages: `tzdata software-properties-common build-essential libssl-dev zlib1g-dev libncurses5-dev \
+     libncursesw5-dev libreadline-dev libsqlite3-dev libgdbm-dev libbz2-dev libexpat1-dev liblzma-dev tk-dev libffi-dev \
+     curl python2.7 python2-dev gcc wget g++ make git bluez bluetooth usbutils libbluetooth-dev cmake libcairo2-dev golang-go \
+     pkg-config libgirepository1.0-dev libdbus-1-dev bluez-tools python3-cairo-dev rfkill meson patchelf bluez adb python-is-python3`
+  - Get Python2.7 and Python3.10 with the corresponding pip and virtualenv packages
+  - Create a venv2 with Python2.7 and venv3 with Python3.10
+  - Install Sweyntooth in venv2: `source venv2/bin/activate && cd modules/sweyntooth && pip install -r requirements.txt && cd libs/smp_server/ && make all && make install && cd ../../ && deactivate`
+  - Install PyBluez, Bluing and SbleedyGonzales in venv3: `source venv3/bin/activate && cd helpers/pybluez && pip install . && cd ../../helpers/bluing && env CFLAGS="-lm" LDFLAGS="-ldl -pthread -lutil" pip install . && cd ../../ && pip install .`
+</details>
